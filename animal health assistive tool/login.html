@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login Page</title>
+
+<link rel="stylesheet" href="css/login.css">
+
+</head>
+
+<body>
+
+<main>
+
+<div class="row">
+
+<!-- Image Section -->
+
+<div class="img-section">
+
+<img src="images/download (1).jpg" alt="Farm">
+
+</div>
+
+
+<!-- Login Section -->
+
+<div class="login-section">
+
+<div class="white-bg">
+
+<h2>Animal Health Assistive Tool</h2>
+
+<form onsubmit="return validateLogin()">
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button class="submit-btn" type="submit">Log in</button>
+
+<div class="or">
+
+<span></span>
+<p>or</p>
+<span></span>
+
+</div>
+
+<a href="#" class="fb-login">
+
+<img src="images/google.png">
+
+<p>Login with Google</p>
+
+</a>
+
+<a href="#" class="forgot-login">
+
+Forgot password?
+
+</a>
+
+</form>
+
+</div>
+
+
+<div class="white-bg mt">
+
+<p>Don't have an account? <a href="#">Sign up</a></p>
+
+</div>
+
+
+<div class="get-app mt">
+
+<p>Get the app</p>
+
+<div class="d-flex">
+
+<a href="#">
+<img src="images/app_store.png">
+</a>
+
+<a href="#">
+<img src="images/play_store.png">
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+
+<script>
+
+function validateLogin(){
+
+var user=document.getElementById("username").value;
+var pass=document.getElementById("password").value;
+
+if(user==="admin" && pass==="123"){
+
+window.location.href="location.html";
+
+return false;
+
+}
+
+else{
+
+alert("Invalid Username or Password");
+
+return false;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

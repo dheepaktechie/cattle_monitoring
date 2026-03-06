@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Animal Health Assistive Monitoring</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<video src="videos/cow.mp4" autoplay loop muted></video>
+
+<header>
+
+<a href="#" class="logo">
+
+<img src="images/download (1).jpg">
+
+Domestic Livestock Monitoring
+
+</a>
+
+<div class="search-box">
+
+<img src="images/search.png">
+
+<input type="text" placeholder="Search">
+
+</div>
+
+</header>
+
+
+<main>
+
+<div class="about">
+
+<h3 id="heading">
+
+This monitoring system helps you save time, improve herd health and boost revenue.
+
+</h3>
+
+<h5 id="benefits">
+
+Benefits include:
+
+<br><br>1) Accurate heat detection
+<br><br>2) Accurate rumination and eating time data
+<br><br>3) Individual cow health alerts
+<br><br>4) Group digestion alerts
+<br><br>5) 24/7 wireless detection
+
+</h5>
+
+<button onclick="changeLanguage()">தமிழ்</button>
+
+</div>
+
+
+<ol class="links">
+
+<li><a href="#" class="active">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Services</a></li>
+<li><a href="#">Contact</a></li>
+<li><a href="login.html">LOGIN</a></li>
+
+</ol>
+
+</main>
+
+</div>
+
+
+<script>
+
+let isTamil=false;
+
+function changeLanguage(){
+
+if(!isTamil){
+
+document.getElementById("heading").innerHTML =
+"இந்த கண்காணிப்பு அமைப்பு உங்கள் நேரத்தை சேமித்து மாடுகளின் ஆரோக்கியத்தை மேம்படுத்துகிறது.";
+
+document.getElementById("benefits").innerHTML =
+"நன்மைகள்:<br><br>1) துல்லியமான சூடு கண்டறிதல்<br><br>2) உணவு தரவு<br><br>3) மாடு ஆரோக்கிய அலர்ட்<br><br>4) செரிமான அலர்ட்<br><br>5) 24/7 கண்காணிப்பு";
+
+}
+else{
+
+document.getElementById("heading").innerHTML =
+"This monitoring system helps you save time, improve herd health and boost revenue.";
+
+document.getElementById("benefits").innerHTML =
+"Benefits include:<br><br>1) Accurate heat detection<br><br>2) Accurate rumination and eating time data<br><br>3) Individual cow health alerts<br><br>4) Group digestion alerts<br><br>5) 24/7 wireless detection";
+
+}
+
+isTamil=!isTamil;
+
+}
+
+</script>
+
+</body>
+</html>
