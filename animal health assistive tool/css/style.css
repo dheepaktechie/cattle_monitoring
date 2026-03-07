@@ -6,7 +6,7 @@ font-family:Arial;
 }
 
 .container{
-height:100vh;
+min-height:100vh;
 width:100%;
 position:relative;
 overflow:hidden;
@@ -33,6 +33,7 @@ align-items:center;
 padding:20px 50px;
 background:rgba(0,0,0,0.5);
 color:white;
+flex-wrap:wrap;
 }
 
 .logo{
@@ -46,9 +47,10 @@ font-size:24px;
 .logo img{
 width:40px;
 margin-right:10px;
+border-radius:50%;
 }
 
-/* SEARCH BOX */
+/* SEARCH */
 
 .search-box{
 display:flex;
@@ -56,6 +58,7 @@ align-items:center;
 background:white;
 padding:8px 15px;
 border-radius:25px;
+margin-top:10px;
 }
 
 .search-box img{
@@ -68,15 +71,16 @@ border:none;
 outline:none;
 }
 
-/* MAIN SECTION */
+/* MAIN CONTENT */
 
 main{
 display:flex;
 justify-content:space-between;
 align-items:center;
-height:100%;
+min-height:calc(100vh - 80px);
 padding:60px;
 color:white;
+flex-wrap:wrap;
 }
 
 .about{
@@ -101,9 +105,10 @@ padding:10px 20px;
 border:none;
 background:white;
 cursor:pointer;
+border-radius:5px;
 }
 
-/* SIDE MENU */
+/* MENU */
 
 .links{
 list-style:none;
@@ -125,9 +130,7 @@ opacity:0.8;
 opacity:1;
 }
 
-/* ========================= */
-/* MOBILE RESPONSIVE DESIGN */
-/* ========================= */
+/* MOBILE RESPONSIVE */
 
 @media(max-width:768px){
 
@@ -142,8 +145,8 @@ font-size:20px;
 }
 
 .search-box{
-margin-top:10px;
 width:100%;
+margin-top:10px;
 }
 
 .search-box input{
@@ -161,34 +164,24 @@ max-width:100%;
 }
 
 .about h2{
-font-size:26px;
+font-size:28px;
 }
 
 .about h4{
 font-size:16px;
 }
 
-/* MOBILE NAVIGATION BAR */
-
 .links{
-display:flex;
-justify-content:space-around;
-align-items:center;
-position:fixed;
-bottom:0;
-left:0;
-width:100%;
-background:rgba(0,0,0,0.8);
-padding:10px 0;
+text-align:left;
+margin-top:20px;
 }
 
 .links li{
-margin:0;
+margin:10px 0;
 }
 
 .links a{
-font-size:14px;
-color:white;
+font-size:18px;
 }
 
 }
