@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Animal Health Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* PAGE */
+
+body{
+font-family:Arial;
+background:#eef2f7;
+margin:0;
+padding:20px;
+text-align:center;
+}
+
+/* WRAPPER */
+
+.wrapper{
+max-width:1100px;
+margin:auto;
+}
+
+/* TITLE */
+
+h1{
+margin-bottom:30px;
+}
+
+/* SENSOR CARDS */
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:25px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.card h3{
+margin:0;
+font-weight:500;
+}
+
+.value{
+font-size:28px;
+color:#007BFF;
+margin-top:10px;
+}
+
+/* STATUS BAR */
+
+.status{
+font-size:20px;
+padding:12px;
+border-radius:10px;
+margin-bottom:30px;
+}
+
+.safe{
+background:#4CAF50;
+color:white;
+}
+
+.alert{
+background:#F44336;
+color:white;
+}
+
+/* CHART */
+
+.chart-container{
+max-width:700px;
+margin:auto;
+}
+
+canvas{
+width:100% !important;
+}
+
+/* BUTTON */
+
+.back-btn{
+margin-top:30px;
+padding:10px 20px;
+background:#007BFF;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+.back-btn:hover{
+background:#0056b3;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+.value{
+font-size:24px;
+}
+
+h1{
+font-size:24px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<h1>Animal Health Dashboard</h1>
+
+<div class="container">
+
+<div class="card">
+<h3>Temperature</h3>
+<div class="value" id="temp">--</div>
+</div>
+
+<div class="card">
+<h3>Accel X</h3>
+<div class="value" id="x">--</div>
+</div>
+
+<div class="card">
+<h3>Accel Y</h3>
+<div class="value" id="y">--</div>
+</div>
+
+<div class="card">
+<h3>Accel Z</h3>
+<div class="value" id="z">--</div>
+</div>
+
+</div>
+
+<div id="statusBox" class="status safe">
+Animal Status Normal
+</div>
+
+<div class="chart-container">
+<canvas id="tempChart"></canvas>
+</div>
+
+<button class="back-btn" onclick="goBack()">Back to GPS</button>
+
+</div>
+
+<script>
+
+let chart;
+
+async function getData(){
+
+let url="https://api.thingspeak.com/channels/3286552/feeds.json?results=10";
+
+let response = await fetch(url);
+let data = await response.json();
+
+let feeds = data.feeds;
+
+let temps=[];
+let labels=[];
+
+feeds.forEach(feed=>{
+labels.push(feed.created_at.substring(11,19));
+temps.push(feed.field1);
+});
+
+let last = feeds[feeds.length-1];
+
+let ax=parseFloat(last.field2);
+let ay=parseFloat(last.field3);
+let az=parseFloat(last.field4);
+
+/* UPDATE VALUES */
+
+document.getElementById("temp").innerHTML = last.field1 + " °C";
+document.getElementById("x").innerHTML = ax;
+document.getElementById("y").innerHTML = ay;
+document.getElementById("z").innerHTML = az;
+
+/* FALL DETECTION */
+
+detectFall(ax,ay,az);
+
+/* GRAPH */
+
+updateChart(labels,temps);
+
+}
+
+function detectFall(ax,ay,az){
+
+let magnitude = Math.sqrt(ax*ax + ay*ay + az*az);
+
+let box = document.getElementById("statusBox");
+
+if(magnitude > 2.5){
+
+box.innerHTML="⚠ Accident / Fall Detected!";
+box.className="status alert";
+
+}else{
+
+box.innerHTML="Animal Status Normal";
+box.className="status safe";
+
+}
+
+}
+
+function updateChart(labels,data){
+
+if(chart) chart.destroy();
+
+chart = new Chart(document.getElementById("tempChart"),{
+
+type:"line",
+
+data:{
+labels:labels,
+datasets:[{
+label:"Temperature",
+data:data,
+borderWidth:2,
+fill:false
+}]
+},
+
+options:{
+responsive:true,
+maintainAspectRatio:true
+}
+
+});
+
+}
+
+/* REFRESH DATA */
+
+getData();
+setInterval(getData,10000);
+
+/* BACK BUTTON */
+
+function goBack(){
+window.location.href="location.html";
+}
+
+</script>
+
+</body>
+</html>
