@@ -12,7 +12,7 @@ position:relative;
 overflow:hidden;
 }
 
-/* VIDEO */
+/* VIDEO BACKGROUND */
 
 video{
 position:absolute;
@@ -48,7 +48,7 @@ width:40px;
 margin-right:10px;
 }
 
-/* SEARCH */
+/* SEARCH BOX */
 
 .search-box{
 display:flex;
@@ -68,7 +68,7 @@ border:none;
 outline:none;
 }
 
-/* MAIN */
+/* MAIN SECTION */
 
 main{
 display:flex;
@@ -93,6 +93,8 @@ font-size:20px;
 line-height:1.6;
 }
 
+/* BUTTON */
+
 button{
 margin-top:20px;
 padding:10px 20px;
@@ -101,7 +103,7 @@ background:white;
 cursor:pointer;
 }
 
-/* MENU */
+/* SIDE MENU */
 
 .links{
 list-style:none;
@@ -123,7 +125,9 @@ opacity:0.8;
 opacity:1;
 }
 
-/* MOBILE RESPONSIVE */
+/* ========================= */
+/* MOBILE RESPONSIVE DESIGN */
+/* ========================= */
 
 @media(max-width:768px){
 
@@ -157,24 +161,34 @@ max-width:100%;
 }
 
 .about h2{
-font-size:28px;
+font-size:26px;
 }
 
 .about h4{
 font-size:16px;
 }
 
+/* MOBILE NAVIGATION BAR */
+
 .links{
-text-align:left;
-margin-top:20px;
+display:flex;
+justify-content:space-around;
+align-items:center;
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:rgba(0,0,0,0.8);
+padding:10px 0;
 }
 
 .links li{
-margin:10px 0;
+margin:0;
 }
 
 .links a{
-font-size:18px;
+font-size:14px;
+color:white;
 }
 
 }
