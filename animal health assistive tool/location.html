@@ -3,8 +3,9 @@
 
 <head>
 
-<meta charset="UTF-8">
-<title>GPS Location</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Animal GPS Tracking</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
 
@@ -13,28 +14,34 @@
 body{
 font-family:Arial;
 text-align:center;
+margin:0;
 background:#f2f2f2;
 }
 
 #map{
-height:500px;
+height:60vh;
+width:95%;
+margin:auto;
 margin-top:20px;
+border-radius:10px;
 }
-
-/* Buttons */
 
 button{
 padding:10px 20px;
-margin-top:20px;
-border:none;
+margin:10px;
 background:#007BFF;
+border:none;
 color:white;
-cursor:pointer;
 border-radius:5px;
+cursor:pointer;
 }
 
-.bottom-btn{
-margin-top:40px;
+button:hover{
+background:#0056b3;
+}
+
+.button-group{
+margin-top:20px;
 }
 
 </style>
@@ -43,17 +50,22 @@ margin-top:40px;
 
 <body>
 
-<h1>Live GPS Location</h1>
+<h2>Animal GPS Tracking</h2>
 
 <button onclick="getLocation()">Get Location</button>
 
+<div>
+Latitude: <span id="lat">--</span> |
+Longitude: <span id="lon">--</span>
+</div>
+
 <div id="map"></div>
 
-<!-- Other Details Button -->
+<div class="button-group">
 
-<div class="bottom-btn">
+<button onclick="openDetails()">Animal Details</button>
 
-<button onclick="openDetails()">Other Details</button>
+<button onclick="goLogin()">Back to Login</button>
 
 </div>
 
@@ -71,35 +83,35 @@ let marker;
 
 function getLocation(){
 
-navigator.geolocation.getCurrentPosition(showPosition);
+navigator.geolocation.getCurrentPosition(function(pos){
 
-}
+let lat=pos.coords.latitude;
+let lon=pos.coords.longitude;
 
-function showPosition(position){
-
-let lat=position.coords.latitude;
-let lon=position.coords.longitude;
+document.getElementById("lat").innerHTML=lat;
+document.getElementById("lon").innerHTML=lon;
 
 map.setView([lat,lon],15);
 
 if(marker){
-
 marker.setLatLng([lat,lon]);
-
-}
-else{
-
+}else{
 marker=L.marker([lat,lon]).addTo(map);
-
 }
 
-}
+});
 
-/* Open Details Page */
+}
 
 function openDetails(){
 
 window.location.href="details.html";
+
+}
+
+function goLogin(){
+
+window.location.href="login.html";
 
 }
 
