@@ -1,21 +1,36 @@
-body{
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
 font-family:Arial;
+}
+
+body{
 background:#fafafa;
-height:100vh;
+min-height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
+padding:20px;
 }
 
+/* MAIN WRAPPER */
+
 main{
-width:900px;
+width:100%;
+max-width:900px;
 }
+
+/* ROW LAYOUT */
 
 .row{
 display:flex;
 align-items:center;
 justify-content:space-between;
+gap:30px;
 }
+
+/* IMAGE */
 
 .img-section{
 flex:1;
@@ -24,11 +39,13 @@ flex:1;
 .img-section img{
 width:100%;
 border-radius:10px;
+object-fit:cover;
 }
+
+/* LOGIN FORM */
 
 .login-section{
 flex:1;
-padding-left:40px;
 }
 
 .white-bg{
@@ -36,25 +53,34 @@ background:white;
 border:1px solid #dbdbdb;
 padding:30px;
 text-align:center;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
 }
 
 .white-bg input{
 width:100%;
-padding:10px;
-margin:6px 0;
+padding:12px;
+margin:8px 0;
 border:1px solid #dbdbdb;
-border-radius:3px;
+border-radius:5px;
 }
 
 .submit-btn{
 width:100%;
 background:#0095f6;
 color:white;
-padding:10px;
+padding:12px;
 border:none;
-border-radius:5px;
+border-radius:6px;
 cursor:pointer;
+font-size:16px;
 }
+
+.submit-btn:hover{
+background:#0077cc;
+}
+
+/* OR LINE */
 
 .or{
 display:flex;
@@ -73,6 +99,8 @@ margin:0 10px;
 font-size:12px;
 color:#8e8e8e;
 }
+
+/* GOOGLE LOGIN */
 
 .fb-login{
 display:flex;
@@ -109,9 +137,32 @@ text-align:center;
 .d-flex{
 display:flex;
 justify-content:center;
+flex-wrap:wrap;
 }
 
 .get-app img{
 width:130px;
 margin:10px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:768px){
+
+.row{
+flex-direction:column;
+}
+
+.img-section{
+width:100%;
+}
+
+.login-section{
+width:100%;
+}
+
+main{
+max-width:400px;
+}
+
 }
