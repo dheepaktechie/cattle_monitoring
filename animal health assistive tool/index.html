@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Animal Health Assistive Monitoring</title>
+<title>Domestic Livestock Monitoring</title>
 
 <link rel="stylesheet" href="css/style.css">
 
@@ -16,14 +16,17 @@
 
 <div class="container">
 
-<video src="videos/cow.mp4" autoplay loop muted></video>
+<!-- Background Video -->
+
+<video autoplay muted loop playsinline preload="none" poster="images/download (1).jpg">
+    <source src="videos/cow.mp4" type="video/mp4">
+</video>
 
 <header>
 
 <a href="#" class="logo">
 
 <img src="images/download (1).jpg">
-
 Domestic Livestock Monitoring
 
 </a>
@@ -43,38 +46,39 @@ Domestic Livestock Monitoring
 
 <div class="about">
 
-<h3 id="heading">
+<h2 id="heading">
 
-This monitoring system helps you save time, improve herd health and boost revenue.
+This monitoring system helps you save time,
+improve herd health and boost revenue.
 
-</h3>
+</h2>
 
-<h5 id="benefits">
+<h4 id="benefits">
 
 Benefits include:
 
-<br><br>1) Accurate heat detection
-<br><br>2) Accurate rumination and eating time data
-<br><br>3) Individual cow health alerts
-<br><br>4) Group digestion alerts
-<br><br>5) 24/7 wireless detection
+<br><br>1) Accurate heat detection  
+<br><br>2) Accurate rumination and eating time data  
+<br><br>3) Individual cow health alerts  
+<br><br>4) Group digestion alerts  
+<br><br>5) 24/7 wireless detection  
 
-</h5>
+</h4>
 
 <button onclick="changeLanguage()">தமிழ்</button>
 
 </div>
 
 
-<ol class="links">
+<ul class="links">
 
-<li><a href="#" class="active">Home</a></li>
+<li><a href="#">Home</a></li>
 <li><a href="#">About</a></li>
 <li><a href="#">Services</a></li>
 <li><a href="#">Contact</a></li>
 <li><a href="login.html">LOGIN</a></li>
 
-</ol>
+</ul>
 
 </main>
 
@@ -83,30 +87,30 @@ Benefits include:
 
 <script>
 
-let isTamil=false;
+let tamil=false;
 
 function changeLanguage(){
 
-if(!isTamil){
+if(!tamil){
 
 document.getElementById("heading").innerHTML =
-"இந்த கண்காணிப்பு அமைப்பு உங்கள் நேரத்தை சேமித்து மாடுகளின் ஆரோக்கியத்தை மேம்படுத்துகிறது.";
+"இந்த கண்காணிப்பு அமைப்பு மாடுகளின் ஆரோக்கியத்தை மேம்படுத்த உதவுகிறது.";
 
 document.getElementById("benefits").innerHTML =
-"நன்மைகள்:<br><br>1) துல்லியமான சூடு கண்டறிதல்<br><br>2) உணவு தரவு<br><br>3) மாடு ஆரோக்கிய அலர்ட்<br><br>4) செரிமான அலர்ட்<br><br>5) 24/7 கண்காணிப்பு";
+"நன்மைகள்:<br><br>1) சூடு கண்டறிதல்<br><br>2) உணவு தரவு<br><br>3) ஆரோக்கிய அலர்ட்<br><br>4) செரிமான அலர்ட்<br><br>5) 24/7 கண்காணிப்பு";
 
 }
 else{
 
 document.getElementById("heading").innerHTML =
-"This monitoring system helps you save time, improve herd health and boost revenue.";
+"This monitoring system helps you save time improve herd health and boost revenue.";
 
 document.getElementById("benefits").innerHTML =
 "Benefits include:<br><br>1) Accurate heat detection<br><br>2) Accurate rumination and eating time data<br><br>3) Individual cow health alerts<br><br>4) Group digestion alerts<br><br>5) 24/7 wireless detection";
 
 }
 
-isTamil=!isTamil;
+tamil=!tamil;
 
 }
 
