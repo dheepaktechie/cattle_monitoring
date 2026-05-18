@@ -184,12 +184,12 @@ let chart;
 
 /* DEFAULT + PREVIOUS VALUES */
 
-let prevTemp = "37";
-let prevX = "0";
-let prevY = "0";
-let prevZ = "1";
-let prevHR = "72";
-let prevSPO2 = "98";
+let prevTemp = 37;
+let prevX = 0;
+let prevY = 0;
+let prevZ = 1;
+let prevHR = 72;
+let prevSPO2 = 98;
 
 async function getData(){
 
@@ -207,45 +207,80 @@ if(!feeds || feeds.length === 0){
 return;
 }
 
-let temps=[];
-let labels=[];
+let temps = [];
+let labels = [];
 
 feeds.forEach(feed=>{
 
 labels.push(feed.created_at.substring(11,19));
 
-temps.push(parseFloat(feed.field1 || prevTemp));
+/* USE CURRENT OR PREVIOUS TEMP */
+
+let t = parseFloat(feed.field1);
+
+if(isNaN(t)){
+t = prevTemp;
+}
+
+temps.push(t);
 
 });
 
+/* LAST ENTRY */
+
 let last = feeds[feeds.length-1];
 
-/* GET VALUES */
+/* TEMPERATURE */
 
-let temp = last.field1 || prevTemp;
+let temp = parseFloat(last.field1);
 
-let ax = parseFloat(last.field2 || prevX);
+if(isNaN(temp)){
+temp = prevTemp;
+}
 
-let ay = parseFloat(last.field3 || prevY);
+/* ACCEL VALUES */
 
-let az = parseFloat(last.field4 || prevZ);
+let ax = parseFloat(last.field2);
 
-let hr = last.field5 || prevHR;
+if(isNaN(ax)){
+ax = prevX;
+}
 
-let spo2 = last.field6 || prevSPO2;
+let ay = parseFloat(last.field3);
+
+if(isNaN(ay)){
+ay = prevY;
+}
+
+let az = parseFloat(last.field4);
+
+if(isNaN(az)){
+az = prevZ;
+}
+
+/* HEART RATE */
+
+let hr = parseFloat(last.field5);
+
+if(isNaN(hr)){
+hr = prevHR;
+}
+
+/* SPO2 */
+
+let spo2 = parseFloat(last.field6);
+
+if(isNaN(spo2)){
+spo2 = prevSPO2;
+}
 
 /* SAVE PREVIOUS VALUES */
 
 prevTemp = temp;
-
 prevX = ax;
-
 prevY = ay;
-
 prevZ = az;
-
 prevHR = hr;
-
 prevSPO2 = spo2;
 
 /* UPDATE DISPLAY */
@@ -262,7 +297,7 @@ document.getElementById("hr").innerHTML = hr + " BPM";
 
 document.getElementById("spo2").innerHTML = spo2 + " %";
 
-/* STATUS CHECK */
+/* DETECT STATUS */
 
 detectFall(ax,ay,az,temp,hr,spo2);
 
@@ -296,7 +331,7 @@ box.className="status alert";
 
 /* HIGH TEMPERATURE */
 
-else if(parseFloat(temp) > 39){
+else if(temp > 39){
 
 box.innerHTML="⚠ High Temperature Detected!";
 
@@ -306,7 +341,7 @@ box.className="status alert";
 
 /* LOW OXYGEN */
 
-else if(parseFloat(spo2) < 90){
+else if(spo2 < 90){
 
 box.innerHTML="⚠ Low Oxygen Level!";
 
@@ -316,7 +351,7 @@ box.className="status alert";
 
 /* HIGH HEART RATE */
 
-else if(parseFloat(hr) > 120){
+else if(hr > 120){
 
 box.innerHTML="⚠ High Heart Rate!";
 
@@ -364,11 +399,11 @@ maintainAspectRatio:true
 
 }
 
-/* INITIAL LOAD */
+/* LOAD DATA */
 
 getData();
 
-/* AUTO REFRESH EVERY 10 SEC */
+/* AUTO REFRESH */
 
 setInterval(getData,10000);
 
@@ -383,4 +418,5 @@ window.location.href="location.html";
 </script>
 
 </body>
+
 </html>
