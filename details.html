@@ -182,7 +182,7 @@ Animal Status Normal
 
 let chart;
 
-/* PREVIOUS VALUES */
+/* DEFAULT + PREVIOUS VALUES */
 
 let prevTemp = "37";
 let prevX = "0";
@@ -193,12 +193,19 @@ let prevSPO2 = "98";
 
 async function getData(){
 
+try{
+
 let url="https://api.thingspeak.com/channels/3286552/feeds.json?results=10";
 
 let response = await fetch(url);
+
 let data = await response.json();
 
 let feeds = data.feeds;
+
+if(!feeds || feeds.length === 0){
+return;
+}
 
 let temps=[];
 let labels=[];
@@ -218,22 +225,30 @@ let last = feeds[feeds.length-1];
 let temp = last.field1 || prevTemp;
 
 let ax = parseFloat(last.field2 || prevX);
+
 let ay = parseFloat(last.field3 || prevY);
+
 let az = parseFloat(last.field4 || prevZ);
 
 let hr = last.field5 || prevHR;
+
 let spo2 = last.field6 || prevSPO2;
 
 /* SAVE PREVIOUS VALUES */
 
 prevTemp = temp;
+
 prevX = ax;
+
 prevY = ay;
+
 prevZ = az;
+
 prevHR = hr;
+
 prevSPO2 = spo2;
 
-/* UPDATE VALUES */
+/* UPDATE DISPLAY */
 
 document.getElementById("temp").innerHTML = temp + " °C";
 
@@ -247,13 +262,19 @@ document.getElementById("hr").innerHTML = hr + " BPM";
 
 document.getElementById("spo2").innerHTML = spo2 + " %";
 
-/* DETECT STATUS */
+/* STATUS CHECK */
 
 detectFall(ax,ay,az,temp,hr,spo2);
 
 /* UPDATE GRAPH */
 
 updateChart(labels,temps);
+
+}catch(error){
+
+console.log("Error fetching data");
+
+}
 
 }
 
@@ -268,6 +289,7 @@ let box = document.getElementById("statusBox");
 if(magnitude > 2.5 || magnitude < 0.5){
 
 box.innerHTML="⚠ Accident / Fall Detected!";
+
 box.className="status alert";
 
 }
@@ -277,15 +299,17 @@ box.className="status alert";
 else if(parseFloat(temp) > 39){
 
 box.innerHTML="⚠ High Temperature Detected!";
+
 box.className="status alert";
 
 }
 
-/* LOW SPO2 */
+/* LOW OXYGEN */
 
 else if(parseFloat(spo2) < 90){
 
 box.innerHTML="⚠ Low Oxygen Level!";
+
 box.className="status alert";
 
 }
@@ -295,6 +319,7 @@ box.className="status alert";
 else if(parseFloat(hr) > 120){
 
 box.innerHTML="⚠ High Heart Rate!";
+
 box.className="status alert";
 
 }
@@ -302,6 +327,7 @@ box.className="status alert";
 else{
 
 box.innerHTML="Animal Status Normal";
+
 box.className="status safe";
 
 }
@@ -338,9 +364,11 @@ maintainAspectRatio:true
 
 }
 
-/* REFRESH DATA */
+/* INITIAL LOAD */
 
 getData();
+
+/* AUTO REFRESH EVERY 10 SEC */
 
 setInterval(getData,10000);
 
